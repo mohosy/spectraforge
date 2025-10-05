@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Spectraforge</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="shell">
+    <header>
+      <h1>Spectraforge</h1>
+      <p>Procedural harmonic-spectrum sculptor with live centroid and bandwidth analytics.</p>
+    </header>
+
+    <section class="controls">
+      <label>Base Hz <input id="baseHz" type="range" min="40" max="420" value="120" /></label>
+      <label>Harmonics <input id="harmonics" type="range" min="4" max="20" value="12" /></label>
+      <label>Motion <input id="motion" type="range" min="1" max="100" value="46" /></label>
+      <label>
+        Mode
+        <select id="mode">
+          <option value="ambient">Ambient</option>
+          <option value="percussive">Percussive</option>
+          <option value="aggressive">Aggressive</option>
+        </select>
+      </label>
+      <button id="randomize">Randomize Grid</button>
+      <button id="freeze">Freeze</button>
+      <span id="status">Running</span>
+    </section>
+
+    <canvas id="spectrum" width="1280" height="560"></canvas>
+    <section id="grid" class="grid" aria-label="Harmonic step grid"></section>
+    <section id="metrics" class="metrics"></section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
